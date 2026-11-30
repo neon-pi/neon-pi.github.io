@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeonPi — ton PC en streaming, dans un menu néon</title>
+<meta name="description" content="NeonPi : un menu plein écran néon pour Moonlight, avec VPN WireGuard, Wi-Fi et Bluetooth. Pour Windows, Raspberry Pi et Android.">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="NeonPi, accueil"><span class="neon">NEON</span>PI</a>
+  <nav aria-label="Navigation principale">
+    <a href="#fonctions"><span class="sl">//</span> Fonctions</a>
+    <a href="#telecharger"><span class="sl">//</span> Télécharger</a>
+    <a href="#installer"><span class="sl">//</span> Installer</a>
+    <a href="#apercu"><span class="sl">//</span> Aperçu</a>
+  </nav>
+  <span class="clock" id="clock" aria-hidden="true">--:--</span>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+  <div class="hero-text">
+    <p class="kicker">Moonlight · WireGuard · Wi-Fi · Bluetooth</p>
+    <h1>Ton PC en streaming,<br><span class="neon">dans un menu néon.</span></h1>
+    <p class="lead">NeonPi lance Moonlight en plein écran, connecte ton VPN WireGuard en un clic et gère le Wi-Fi et le Bluetooth. Il se pilote à la souris, au clavier, à la télécommande ou à la manette.</p>
+    <div class="cta">
+      <a class="btn btn-main" id="cta-main" href="#telecharger">
+        <span class="tag">01</span>
+        <span class="btn-txt"><strong id="cta-label">TÉLÉCHARGER</strong><small id="cta-sub">Windows · Raspberry Pi · Android</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="btn btn-ghost" href="#telecharger">Toutes les versions</a>
+    </div>
+  </div>
+  <figure class="screen">
+    <img src="img/menu.png" width="1280" height="720" alt="Le menu NeonPi : six gros boutons néon, Lancer Moonlight, VPN WireGuard, Wi-Fi, Bluetooth, Paramètres et Éteindre">
+  </figure>
+</section>
+
+<section id="fonctions">
+  <h2><span class="sl">//</span> Fonctions</h2>
+  <p class="section-lead">Les mêmes six boutons sur toutes les plateformes, en gros, lisibles depuis le canapé.</p>
+  <ol class="features">
+    <li><span class="tag">01</span><h3>Lancer Moonlight</h3><p>Ouvre Moonlight en plein écran sur ton PC Sunshine, et le menu revient quand tu quittes le streaming.</p></li>
+    <li><span class="tag">02</span><h3>VPN WireGuard</h3><p>Ton fichier <code>.conf</code> est importé une seule fois. Ensuite, un bouton suffit, et Moonlight connecte le VPN tout seul.</p></li>
+    <li><span class="tag">03</span><h3>Wi-Fi</h3><p>Scanner, se connecter avec un mot de passe et se déconnecter, sans quitter le menu.</p></li>
+    <li><span class="tag">04</span><h3>Bluetooth</h3><p>Appairer et reconnecter les manettes (Xbox, DualSense, 8BitDo), les casques et les claviers.</p></li>
+    <li><span class="tag">05</span><h3>Paramètres</h3><p>Changer de tunnel VPN, ou tout désinstaller proprement en une fois.</p></li>
+    <li class="violet"><span class="tag">06</span><h3>Éteindre</h3><p>Éteindre la machine, toujours avec une confirmation. Sur Android, ce bouton devient Quitter.</p></li>
+  </ol>
+</section>
+
+<section id="telecharger">
+  <h2><span class="sl">//</span> Télécharger</h2>
+  <p class="section-lead">Version 1.0.0. Le menu est le même partout, adapté à chaque plateforme. <span id="detected"></span></p>
+
+  <div class="downloads">
+    <article class="dl" data-os="windows">
+      <span class="badge">Recommandé pour toi</span>
+      <svg class="os-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M18 40h12M24 33v7"/></svg>
+      <h3>Windows</h3>
+      <p class="req">Windows 10 / 11 · 64 bits</p>
+      <ul>
+        <li>Installe Moonlight et WireGuard automatiquement</li>
+        <li>VPN, Wi-Fi, Bluetooth, extinction</li>
+        <li>Désinstallation complète depuis le menu</li>
+      </ul>
+      <a class="btn btn-dl" href="downloads/NeonPi-Setup-1.0.0.exe" download>
+        <span class="btn-txt"><strong>NeonPi-Setup-1.0.0.exe</strong><small><span class="size" data-file="NeonPi-Setup-1.0.0.exe">11,5 Mo</span> · installateur</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <details><summary>Empreinte SHA-256</summary><code class="hash" data-file="NeonPi-Setup-1.0.0.exe">a6e9640f1940223318f2010570930ea1e368e518355a1a90751dd1721fe1bdb4</code></details>
+    </article>
+
+    <article class="dl" data-os="linux">
+      <span class="badge">Recommandé pour toi</span>
+      <svg class="os-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="3"/><rect x="20" y="19" width="10" height="10" rx="1"/><path d="M10 15h22M10 33h5M35 26h4"/></svg>
+      <h3>Raspberry Pi</h3>
+      <p class="req">Pi 5 · Raspberry Pi OS Lite (Debian 13)</p>
+      <ul>
+        <li>Xorg minimal + démarrage automatique sur le menu</li>
+        <li>Paquet .deb, script d'installation et README</li>
+        <li>Moonlight-qt à installer avant</li>
+      </ul>
+      <a class="btn btn-dl" href="downloads/neonpi-raspberrypi-1.0.0.zip" download>
+        <span class="btn-txt"><strong>neonpi-raspberrypi-1.0.0.zip</strong><small><span class="size" data-file="neonpi-raspberrypi-1.0.0.zip">25 Ko</span> · script + .deb</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <p class="alt"><a href="downloads/neonpi-menu_1.0.0_all.deb" download>Le .deb seul</a> (<span class="size" data-file="neonpi-menu_1.0.0_all.deb">19 Ko</span>)</p>
+      <details><summary>Empreinte SHA-256</summary><code class="hash" data-file="neonpi-raspberrypi-1.0.0.zip">bbea47044cdb9ed620a6bef677bc308d095cb33e2fb71bfa7b73c67af1d986c3</code></details>
+    </article>
+
+    <article class="dl" data-os="android">
+      <span class="badge">Recommandé pour toi</span>
+      <svg class="os-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg>
+      <h3>Android</h3>
+      <p class="req">Android TV, téléphone, tablette · Android 5+</p>
+      <ul>
+        <li>Moonlight intégré, rien d'autre à installer</li>
+        <li>VPN WireGuard intégré</li>
+        <li>Télécommande, manette ou écran tactile</li>
+      </ul>
+      <a class="btn btn-dl" href="downloads/NeonPi.apk" download>
+        <span class="btn-txt"><strong>NeonPi.apk</strong><small><span class="size" data-file="NeonPi.apk">15,1 Mo</span> · application</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <details><summary>Empreinte SHA-256</summary><code class="hash" data-file="NeonPi.apk">4d39ab22ba0198224f9e95516313f421b53d78588e96a05ef82720eca2704123</code></details>
+    </article>
+  </div>
+</section>
+
+<section id="installer">
+  <h2><span class="sl">//</span> Installer</h2>
+  <div class="tabs" role="tablist" aria-label="Plateforme">
+    <button role="tab" id="tab-windows" aria-controls="p-windows" aria-selected="true">Windows</button>
+    <button role="tab" id="tab-linux" aria-controls="p-linux" aria-selected="false">Raspberry Pi</button>
+    <button role="tab" id="tab-android" aria-controls="p-android" aria-selected="false">Android</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-windows" aria-labelledby="tab-windows">
+    <ol class="steps">
+      <li><strong>Lance l'installateur.</strong> Accepte la demande Windows. Laisse cochée « Installer Moonlight et WireGuard » : ils se téléchargent tout seuls.</li>
+      <li><strong>Choisis ton fichier <code>.conf</code></strong> au premier lancement de NeonPi. Il est importé dans WireGuard et mémorisé.</li>
+      <li><strong>Lance Moonlight.</strong> Le VPN se connecte, Moonlight s'ouvre en plein écran. Échap ferme le menu.</li>
+    </ol>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-linux" aria-labelledby="tab-linux" hidden>
+    <ol class="steps">
+      <li><strong>Copie l'archive sur le Pi</strong> (depuis le PC : <code>scp neonpi-raspberrypi-1.0.0.zip utilisateur@IP-du-pi:~</code>), puis décompresse-la.</li>
+      <li><strong>Lance l'installation :</strong>
+        <pre><code>cd ~/neonpi-raspberrypi
+chmod +x setup-kiosk.sh
+sudo ./setup-kiosk.sh
+sudo reboot</code></pre></li>
+      <li><strong>Le Pi démarre sur le menu.</strong> Ctrl+Maj+Q revient à la console ; <code>sudo ./setup-kiosk.sh --uninstall</code> désinstalle tout.</li>
+    </ol>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-android" aria-labelledby="tab-android" hidden>
+    <ol class="steps">
+      <li><strong>Copie l'APK sur l'appareil</strong> (clé USB, Drive ou <code>adb install NeonPi.apk</code>) et autorise les sources inconnues.</li>
+      <li><strong>Choisis ton fichier <code>.conf</code></strong> et accepte la demande « Connexion VPN » d'Android, une seule fois. Sur une TV : Partager › NeonPi depuis un gestionnaire de fichiers.</li>
+      <li><strong>Lance Moonlight</strong> et appaire NeonPi avec Sunshine (code PIN), comme une nouvelle appli Moonlight.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="apercu">
+  <h2><span class="sl">//</span> Aperçu</h2>
+  <div class="gallery">
+    <figure><img src="img/vpn.png" width="1280" height="720" loading="lazy" alt="Écran VPN WireGuard : connecter, déconnecter, changer de fichier"><figcaption>VPN WireGuard</figcaption></figure>
+    <figure><img src="img/wifi.png" width="1280" height="720" loading="lazy" alt="Écran Wi-Fi : liste des réseaux avec la force du signal"><figcaption>Wi-Fi</figcaption></figure>
+    <figure><img src="img/bluetooth.png" width="1280" height="720" loading="lazy" alt="Écran Bluetooth : manettes appairées et connectées"><figcaption>Bluetooth</figcaption></figure>
+    <figure><img src="img/eteindre.png" width="1280" height="720" loading="lazy" alt="Confirmation avant d'éteindre"><figcaption>Extinction avec confirmation</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><span class="neon">NEON</span>PI 1.0.0 · <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="downloads/neonpi-source-1.0.0.zip" download>Code source</a> (<span class="size" data-file="neonpi-source-1.0.0.zip">17,1 Mo</span>)</p>
+  <p class="legal">La version Android est dérivée de <a href="https://github.com/moonlight-stream/moonlight-android">Moonlight Android</a> et distribuée sous licence GPLv3 ; son code source complet est dans l'archive « Code source » ci-dessus. NeonPi n'est ni affilié à Moonlight, ni à WireGuard, ni à Raspberry Pi Ltd. WireGuard est une marque déposée de Jason A. Donenfeld.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
