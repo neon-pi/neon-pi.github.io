@@ -1,4 +1,4 @@
-// NeonPi - petit script : horloge, version mise en avant selon l'appareil, onglets, lien source.
+// NeonPi - petit script : horloge, onglets d'installation, version mise en avant selon l'appareil.
 (function () {
   "use strict";
 
@@ -10,6 +10,29 @@
   }
   tick();
   setInterval(tick, 10000);
+
+  // Onglets d'installation : etapes + apercus de la plateforme choisie
+  // (fleches gauche/droite comme dans le menu)
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === "tab-" + id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t.id.slice(4)); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      selectTab(n.id.slice(4));
+      n.focus();
+      e.preventDefault();
+    });
+  });
 
   // Detection de la plateforme du visiteur
   var ua = navigator.userAgent || "";
@@ -31,26 +54,4 @@
     }
     selectTab(os);
   }
-
-  // Onglets d'installation (fleches gauche/droite comme dans le menu)
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function selectTab(id) {
-    tabs.forEach(function (t) {
-      var on = t.id === "tab-" + id;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(t.id.slice(4)); });
-    t.addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      var n = tabs[(i + d + tabs.length) % tabs.length];
-      selectTab(n.id.slice(4));
-      n.focus();
-      e.preventDefault();
-    });
-  });
 })();

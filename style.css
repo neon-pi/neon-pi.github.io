@@ -140,7 +140,8 @@ pre { margin: 12px 0 4px; padding: 14px 16px; background: #03040a; border: 1px s
 pre code { color: var(--text); font-size: 14.5px; }
 
 /* ---------- apercu ---------- */
-.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; }
+.panel .sub { margin: 40px 0 0; font: 700 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 20px; }
 .gallery figure { margin: 0; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(0, 229, 255, .3); }
 .gallery figcaption { margin-top: 10px; font: 600 14px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }

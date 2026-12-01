@@ -16,8 +16,7 @@
   <nav aria-label="Navigation principale">
     <a href="#fonctions"><span class="sl">//</span> Fonctions</a>
     <a href="#telecharger"><span class="sl">//</span> Télécharger</a>
-    <a href="#installer"><span class="sl">//</span> Installer</a>
-    <a href="#apercu"><span class="sl">//</span> Aperçu</a>
+    <a href="#installer"><span class="sl">//</span> Installer &amp; aperçu</a>
   </nav>
   <span class="clock" id="clock" aria-hidden="true">--:--</span>
 </header>
@@ -39,7 +38,7 @@
     </div>
   </div>
   <figure class="screen">
-    <img src="img/menu.png" width="1280" height="720" alt="Le menu NeonPi : six gros boutons néon, Lancer Moonlight, VPN WireGuard, Wi-Fi, Bluetooth, Paramètres et Éteindre">
+    <img src="img/windows/menu.png" width="1280" height="720" alt="Le menu NeonPi : six gros boutons néon, Lancer Moonlight, VPN WireGuard, Wi-Fi, Bluetooth, Paramètres et Éteindre">
   </figure>
 </section>
 
@@ -116,7 +115,7 @@
 </section>
 
 <section id="installer">
-  <h2><span class="sl">//</span> Installer</h2>
+  <h2><span class="sl">//</span> Installer &amp; aperçu</h2>
   <div class="tabs" role="tablist" aria-label="Plateforme">
     <button role="tab" id="tab-windows" aria-controls="p-windows" aria-selected="true">Windows</button>
     <button role="tab" id="tab-linux" aria-controls="p-linux" aria-selected="false">Raspberry Pi</button>
@@ -129,6 +128,15 @@
       <li><strong>Choisis ton fichier <code>.conf</code></strong> au premier lancement de NeonPi. Il est importé dans WireGuard et mémorisé.</li>
       <li><strong>Lance Moonlight.</strong> Le VPN se connecte, Moonlight s'ouvre en plein écran. Échap ferme le menu.</li>
     </ol>
+    <h3 class="sub"><span class="sl">//</span> Aperçu Windows</h3>
+    <div class="gallery">
+      <figure><img src="img/windows/menu.png" width="1280" height="720" loading="lazy" alt="Menu Windows : Lancer Moonlight, VPN WireGuard, Wi-Fi, Bluetooth, Paramètres, Éteindre"><figcaption>Menu</figcaption></figure>
+      <figure><img src="img/windows/vpn.png" width="1280" height="720" loading="lazy" alt="Écran VPN WireGuard : connecter, déconnecter, changer de fichier"><figcaption>VPN WireGuard</figcaption></figure>
+      <figure><img src="img/windows/wifi.png" width="1280" height="720" loading="lazy" alt="Écran Wi-Fi : liste des réseaux avec la force du signal"><figcaption>Wi-Fi</figcaption></figure>
+      <figure><img src="img/windows/bluetooth.png" width="1280" height="720" loading="lazy" alt="Écran Bluetooth : manettes appairées à ce PC"><figcaption>Bluetooth</figcaption></figure>
+      <figure><img src="img/windows/parametres.png" width="1280" height="720" loading="lazy" alt="Écran Paramètres : changer de fichier VPN, tout désinstaller"><figcaption>Paramètres</figcaption></figure>
+      <figure><img src="img/windows/eteindre.png" width="1280" height="720" loading="lazy" alt="Confirmation avant d'éteindre le PC"><figcaption>Extinction avec confirmation</figcaption></figure>
+    </div>
   </div>
 
   <div class="panel" role="tabpanel" id="p-linux" aria-labelledby="tab-linux" hidden>
@@ -141,6 +149,13 @@ sudo ./setup-kiosk.sh
 sudo reboot</code></pre></li>
       <li><strong>Le Pi démarre sur le menu.</strong> Ctrl+Maj+Q revient à la console ; <code>sudo ./setup-kiosk.sh --uninstall</code> désinstalle tout.</li>
     </ol>
+    <h3 class="sub"><span class="sl">//</span> Aperçu Raspberry Pi</h3>
+    <div class="gallery">
+      <figure><img src="img/pi/menu.png" width="1280" height="720" loading="lazy" alt="Menu Raspberry Pi : Lancer Moonlight, Wi-Fi, Bluetooth, raspi-config, Éteindre"><figcaption>Menu</figcaption></figure>
+      <figure><img src="img/pi/wifi.png" width="1280" height="720" loading="lazy" alt="Écran Wi-Fi : liste des réseaux avec la force du signal"><figcaption>Wi-Fi</figcaption></figure>
+      <figure><img src="img/pi/bluetooth.png" width="1280" height="720" loading="lazy" alt="Écran Bluetooth : appairage des manettes"><figcaption>Bluetooth</figcaption></figure>
+      <figure><img src="img/pi/eteindre.png" width="1280" height="720" loading="lazy" alt="Confirmation avant d'éteindre le Raspberry Pi"><figcaption>Extinction avec confirmation</figcaption></figure>
+    </div>
   </div>
 
   <div class="panel" role="tabpanel" id="p-android" aria-labelledby="tab-android" hidden>
@@ -149,16 +164,6 @@ sudo reboot</code></pre></li>
       <li><strong>Choisis ton fichier <code>.conf</code></strong> et accepte la demande « Connexion VPN » d'Android, une seule fois. Sur une TV : Partager › NeonPi depuis un gestionnaire de fichiers.</li>
       <li><strong>Lance Moonlight</strong> et appaire NeonPi avec Sunshine (code PIN), comme une nouvelle appli Moonlight.</li>
     </ol>
-  </div>
-</section>
-
-<section id="apercu">
-  <h2><span class="sl">//</span> Aperçu</h2>
-  <div class="gallery">
-    <figure><img src="img/vpn.png" width="1280" height="720" loading="lazy" alt="Écran VPN WireGuard : connecter, déconnecter, changer de fichier"><figcaption>VPN WireGuard</figcaption></figure>
-    <figure><img src="img/wifi.png" width="1280" height="720" loading="lazy" alt="Écran Wi-Fi : liste des réseaux avec la force du signal"><figcaption>Wi-Fi</figcaption></figure>
-    <figure><img src="img/bluetooth.png" width="1280" height="720" loading="lazy" alt="Écran Bluetooth : manettes appairées et connectées"><figcaption>Bluetooth</figcaption></figure>
-    <figure><img src="img/eteindre.png" width="1280" height="720" loading="lazy" alt="Confirmation avant d'éteindre"><figcaption>Extinction avec confirmation</figcaption></figure>
   </div>
 </section>
 
